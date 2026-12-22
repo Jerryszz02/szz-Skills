@@ -1,4 +1,4 @@
 interface:
   display_name: "旅行研究与地图收藏"
-  short_description: "用 Keyless Firecrawl 与浏览器证据筛选地点并审核保存至 Google Maps"
+  short_description: "快速初选或按类别核验地点，获批准后保存到 Google Maps"
   default_prompt: "Use $travel-research-maps to research attractions and restaurants in Kyoto and prepare a review list."

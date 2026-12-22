@@ -1,58 +1,15 @@
 ---
 name: article-summary
-description: "Summarize a supplied article in source order, with source locations and factual caveats. Use for article, webpage, PDF, Word, or pasted-text summaries; export a document only when requested."
+description: "总结用户提供的文章、网页、PDF、Word 或粘贴文本。支持快速概括和按原文顺序逐点定位的精读。"
 ---
 
-# Article Summary
+# 文章摘要
 
-## Workflow
+先读原文。链接以原始页面为准，文档用对应读取工具。登录、付费墙或缺页导致覆盖不全时说明可见范围，请求缺失材料。不能用搜索摘要补写。
 
-1. Identify the exact source and read the original before summarizing.
-   - For public URLs, use the authoritative page.
-   - For local PDFs or Word documents, use the relevant document skill and inspect the actual file.
-   - If access is blocked by a login, CAPTCHA, paywall, or missing attachment, ask the user to provide access or the document. Do not fill gaps with search snippets or assumptions.
-2. Extract 5-12 core points, scaled to the source length. Preserve the order in which they appear in the source; do not rearrange them into a topical order.
-3. For every point, provide:
-   - A concise conclusion.
-   - `对应原文位置` with a link anchor, heading, page number, or paragraph identifier that lets the user locate the source.
-   - `原文段落摘译` as a faithful Chinese paraphrase. Use only short quotations when needed; do not reproduce long copyrighted passages.
-4. Finish with `全文概括总结`: one short paragraph explaining the article's central thesis, mechanism, and conclusion.
-5. Audit the draft against the original before delivery. Correct or qualify claims that could be misleading:
-   - distinguish announcements, previews, releases, and future plans;
-   - distinguish reported metrics from independently verified results;
-   - retain stated access restrictions, target audiences, caveats, and ownership of statistics;
-   - distinguish participation, commitments, pilots, and completed outcomes;
-   - remove unsupported causal claims or interpretations.
+- **快速概括**。问“大意是什么”“简单讲讲”或指定很短篇幅时，直接给核心结论、理由和影响理解的限定条件。遵守指定字数，不附固定栏目。
+- **精读**。要求原文顺序、段落映射、校对、分析或一般完整总结时，按原文顺序提炼独立观点。每点给出结论、可定位的标题、锚点或页码，以及忠实的简短转述。随原文长度决定数量。末尾用一段话概括主旨，重要歧义或修正单列。用户只要部分内容时限于该范围。
 
-## Default response format
+两种模式均使用用户语言，保留归因、时间、范围与不确定性。区分公告、预览和实际发布，区分自报数据与独立验证，避免推导原文没有的因果关系。个人分析与原文主张分开。
 
-Use this structure unless the user asks for a shorter format:
-
-```markdown
-1. **核心观点**
-
-   对应原文位置：[章节标题](source-link-or-location)
-
-   原文段落摘译：...
-
-...
-
-## 全文概括总结
-
-...
-
-## 校对说明
-
-说明已核对的限定条件或已修正的歧义；若无重要修正，简短说明“未发现会改变结论的出入”。
-```
-
-Use the user's language. Keep prose concrete and separate the source's assertions from your analysis.
-
-## PDF deliverables
-
-Create a PDF only when the user explicitly asks to export, generate, save, or deliver a PDF/document.
-
-1. Use the `pdf` skill and follow its rendering and visual-verification requirements.
-2. Put the summary, source locations, overall conclusion, and audit notes in the PDF.
-3. Use a font that supports the document language, render every page to images, and fix clipping, broken links, unreadable text, or poor page breaks before delivery.
-4. Save the final artifact only in the workspace's designated user-facing output directory, then link it in the final response.
+仅在请求导出时按指定格式交付。PDF 使用宿主的 PDF 工作流，检查字体、逐页渲染、分页和链接。无法导出时提供正文并说明缺失的文件。

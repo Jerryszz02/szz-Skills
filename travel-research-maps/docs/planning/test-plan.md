@@ -49,7 +49,7 @@ python3 /Users/jerryszz/.codex/skills/.system/skill-creator/scripts/quick_valida
 - `references/research-workflow.md` 明确 Keyless Firecrawl 使用显式空 API Key，且不调用 Firecrawl MCP、启动器、环境变量或 Keychain。
 - `references/research-workflow.md` 明确浏览器控制优先于电脑控制，二者均只读取公开页面且不绕过访问限制。
 - Google Maps 写入仍必须等用户批准。
-- 覆盖不足时仍只报告缺口，不输出伪完整清单。
+- 未达标类别只报告缺口，达标类别仍可独立交付。
 - 文档中不包含 API key、Cookie、token 或账号凭据。
 
 ### 路由场景检查（指令审阅，不等于实际任务测试）
@@ -58,6 +58,7 @@ python3 /Users/jerryszz/.codex/skills/.system/skill-creator/scripts/quick_valida
 | --- | --- |
 | “只研究京都餐厅” | 只读取研究流程，不强制补景点；评分时再读评分细则。 |
 | “把已审核的 A、B 保存到列表 X” | 已明确批准时直接衔接地图保存，仍核验匹配和状态。 |
+| “先给几个京都景点作灵感” | 提供带来源的快速初选，未审核，不打分或写地图。 |
 | “把已有景点排成三天行程” | 不触发完整地点研究。 |
 | Keyless 不可用 | 走浏览器/电脑控制；均无法取证时报告缺口，不索取密钥。 |
 | 只有研究请求、无地图批准 | 输出审核清单，不保存地图。 |
