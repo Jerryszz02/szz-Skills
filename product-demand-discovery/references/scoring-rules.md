@@ -78,3 +78,27 @@ Overall Score = Demand Score * 0.40 + Market Score * 0.35 + Gap Score * 0.25
 - 推荐：Overall >= 70，Demand >= 65，Market >= 60，Gap >= 60。
 - 观察：任一核心分项不足，但痛点证据真实。
 - 淘汰：痛点弱、市场太小、竞品过密、证据不可审计或主要来源为营销内容。
+
+## 离线复算
+
+完整研究时为每个候选准备一个临时 JSON，分项按上文顺序填整数。下面的精简输入只有一条证据，会报告覆盖不足。
+
+```json
+{
+  "key": "example|students|uk|scheduling",
+  "demand": [20, 15, 15, 10, 10],
+  "market": [20, 15, 15, 10, 10],
+  "gap": [20, 20, 15, 10, 5],
+  "competitors": 5,
+  "shared_gap_verified": false,
+  "evidence": [
+    {"author": "author-1", "material": "story-1", "source_type": "forum", "url": "https://example.org/1"}
+  ]
+}
+```
+
+先核实原文与作者身份。只传独立痛点证据，跨平台同一作者用同一 author，转载或同一素材用同一 material。同一讨论串内的独立评论保留各自的评论锚点。仅追踪参数或无关锚点不同的同一内容不能重复计数。source_type 用来源类别。key 沿用 [索引规则](output-schema.md)。只有核实竞品差评集中于同一缺口后才标记 shared_gap_verified。
+
+从 skill 目录运行 `python3 scripts/check_opportunity.py candidate.json --index /实际路径/index.json`，没有历史索引时省略 --index。脚本只读。输入错误或重复须先核对修正。退出成功仍要检查 failed_checks，非空则不得推荐。history 为 known 时比较新旧证据，unlisted 仍需核对同义机会，unchecked 表示未检查历史。
+
+脚本只核对数字、标识和索引键，不能证明来源独立、市场真实、付费方明确或应当推荐。Python 不可用时按上文手工核算并标注未运行脚本，无法核实时保留为观察。
