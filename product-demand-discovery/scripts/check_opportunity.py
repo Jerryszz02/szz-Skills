@@ -2,7 +2,7 @@
 import argparse
 import json
 from pathlib import Path
-from urllib.parse import urldefrag, urlsplit
+from urllib.parse import urlsplit
 
 # Limits follow the factor order in references/scoring-rules.md.
 RULES = {
@@ -47,7 +47,8 @@ def check(candidate, index=None):
         for name, values in seen.items():
             value = field(row, name)
             if name == "url":
-                value = urldefrag(row[name].strip())[0]
+                # A fragment can identify a specific comment in a shared thread.
+                value = row[name].strip()
                 parsed = urlsplit(value)
                 if parsed.scheme not in ("http", "https") or not parsed.hostname:
                     raise ValueError("Expected an evidence URL")

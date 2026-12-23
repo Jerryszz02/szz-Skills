@@ -32,8 +32,16 @@ class OpportunityTests(unittest.TestCase):
             row["source_type"] = str(i % 2)
         self.assertEqual(check(self.row)["failed_checks"], ["evidence", "source_types"])
 
+    def test_distinct_comments_in_one_thread(self):
+        for i, row in enumerate(self.row["evidence"][:2]):
+            row["url"] = f"https://example.org/thread#comment-{i}"
+        self.assertEqual(check(self.row)["failed_checks"], [])
+        self.row["evidence"][1]["url"] = self.row["evidence"][0]["url"]
+        with self.assertRaisesRegex(ValueError, "Duplicate url"):
+            check(self.row)
+
     def test_duplicates(self):
-        for field, value in [("url", "https://example.org/1#copy"),
+        for field, value in [("url", "https://example.org/1"),
                              ("author", " 1 "), ("material", "1")]:
             with self.subTest(field=field), self.assertRaisesRegex(ValueError, "Duplicate"):
                 rows = [dict(row) for row in self.row["evidence"]]

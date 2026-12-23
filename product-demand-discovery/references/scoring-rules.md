@@ -97,7 +97,7 @@ Overall Score = Demand Score * 0.40 + Market Score * 0.35 + Gap Score * 0.25
 }
 ```
 
-先核实原文与作者身份。只传独立痛点证据，跨平台同一作者用同一 author，转载或同一素材用同一 material。source_type 用来源类别。key 沿用 [索引规则](output-schema.md)。只有核实竞品差评集中于同一缺口后才标记 shared_gap_verified。
+先核实原文与作者身份。只传独立痛点证据，跨平台同一作者用同一 author，转载或同一素材用同一 material。同一讨论串内的独立评论保留各自的评论锚点。仅追踪参数或无关锚点不同的同一内容不能重复计数。source_type 用来源类别。key 沿用 [索引规则](output-schema.md)。只有核实竞品差评集中于同一缺口后才标记 shared_gap_verified。
 
 从 skill 目录运行 `python3 scripts/check_opportunity.py candidate.json --index /实际路径/index.json`，没有历史索引时省略 --index。脚本只读。输入错误或重复须先核对修正。退出成功仍要检查 failed_checks，非空则不得推荐。history 为 known 时比较新旧证据，unlisted 仍需核对同义机会，unchecked 表示未检查历史。
 
