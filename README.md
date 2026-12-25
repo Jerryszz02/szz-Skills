@@ -7,6 +7,7 @@
 | Skill | 状态 | 主要用途 | 典型触发 |
 | --- | --- | --- | --- |
 | `article-summary` | 可用 | 按原文顺序总结文章、网页、PDF、Word 文档或纯文本，并标注来源位置 | “总结一下这篇文章”“这个链接讲了什么”“帮我概括这个 PDF” |
+| [`jerry-writing`](jerry-writing/SKILL.md) | 可用 | 把口述想法和开发经历写成 Jerry 口吻的英文 X 草稿 | “用我的语气写条英文推文”“把这条推文改得更像我平时说话” |
 | `travel-research-maps` | 可用 | 用 Keyless Firecrawl、浏览器与电脑控制研究景点或餐厅，生成审核清单，并在批准后保存到 Google Maps | “研究京都景点”“推荐成都餐厅”“把审核清单加入地图列表” |
 | `plan-project-docs` | 可用 | 将已完成 plan 或现有项目证据整理为最小必要的 `docs/planning/` 项目指导文档 | “把这个计划存到项目文件夹”“根据现有项目生成项目文档” |
 | `product-demand-discovery` | 可用 | 用 Firecrawl 公开互联网证据发现产品机会、评分、去重并保存研究报告 | “发现某领域的产品机会”“找有需求但竞品不拥挤的方向” |
@@ -73,6 +74,14 @@
 - 必须先读取真实原文；遇到登录、验证码、付费墙或缺附件时，会要求用户补充来源，不会用搜索摘要补齐。
 - 会区分公告、预览、已发布、未来计划、报告数据和独立验证结果。
 - 只有用户明确要求导出、生成、保存 PDF 或文档时，才会创建 PDF。
+
+## jerry-writing
+
+**Jerry writing** 根据提供的素材起草或修改个人推文。默认用英文，保留本人做决定的理由和仍有疑问的地方。只生成草稿，不发布或互动。
+
+```text
+用 $jerry-writing 把下面这段口述写成一条英文推文，保留我还没想清楚的那个问题。
+```
 
 ## travel-research-maps
 
@@ -338,6 +347,9 @@ Markdown 报告应包含：
 ├── article-summary/
 │   ├── SKILL.md
 │   └── agents/
+├── jerry-writing/
+│   ├── SKILL.md
+│   └── agents/
 ├── plan-project-docs/
 │   ├── SKILL.md
 │   ├── agents/
@@ -363,7 +375,7 @@ Markdown 报告应包含：
 
 ## Install Locally
 
-以下命令安装本仓库当前全部 5 个 skill。安装或更新后需要重启 Codex。
+以下命令安装本仓库当前全部 6 个 skill。安装或更新后需要重启 Codex。
 
 macOS / Linux:
 
@@ -376,6 +388,7 @@ Windows PowerShell:
 ```powershell
 New-Item -ItemType Directory -Force "$env:USERPROFILE\.agents\skills" | Out-Null
 Copy-Item -Recurse -Force .\article-summary "$env:USERPROFILE\.agents\skills\article-summary"
+Copy-Item -Recurse -Force .\jerry-writing "$env:USERPROFILE\.agents\skills"
 Copy-Item -Recurse -Force .\plan-project-docs "$env:USERPROFILE\.agents\skills\plan-project-docs"
 Copy-Item -Recurse -Force .\subagent-orchestrator "$env:USERPROFILE\.agents\skills\subagent-orchestrator"
 Copy-Item -Recurse -Force .\product-demand-discovery "$env:USERPROFILE\.agents\skills\product-demand-discovery"
