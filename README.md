@@ -6,6 +6,7 @@
 
 | Skill | 状态 | 主要用途 | 典型触发 |
 | --- | --- | --- | --- |
+| [`design`](design/SKILL.md) | 可用 | 设计、实现或评审界面、海报与其他视觉作品 | “做一张演出海报”“让这个选座页更好用” |
 | `article-summary` | 可用 | 按原文顺序总结文章、网页、PDF、Word 文档或纯文本，并标注来源位置 | “总结一下这篇文章”“这个链接讲了什么”“帮我概括这个 PDF” |
 | [`jerry-writing`](jerry-writing/SKILL.md) | 可用 | 把口述想法和开发经历写成 Jerry 口吻的英文 X 草稿 | “用我的语气写条英文推文”“把这条推文改得更像我平时说话” |
 | `travel-research-maps` | 可用 | 用 Keyless Firecrawl、浏览器与电脑控制研究景点或餐厅，生成审核清单，并在批准后保存到 Google Maps | “研究京都景点”“推荐成都餐厅”“把审核清单加入地图列表” |
@@ -36,6 +37,15 @@
 | `<skill-name>/agents/openai.yaml` | Codex UI 展示元数据；`interface.default_prompt` 应明确提到 `$skill-name`。 |
 
 同步脚本只处理仓库中已有的顶层 skill，不会把安装目录中的其它 skill 反向加入仓库；可通过第一个参数指定其它安装根目录。
+
+## design
+
+[`design`](design/SKILL.md) 用同一套原则处理不同媒介。告诉它谁会在什么场景下看到或使用作品，有现成的文案、图片或样张就一起给。
+
+```text
+用 $design 把这张排练照做成舞剧海报。观众隔着马路也要看清剧名。
+用 $design 看看手机上的选座页。观众常把楼层看错，先只给改进建议。
+```
 
 ## article-summary
 
@@ -344,6 +354,9 @@ Markdown 报告应包含：
 .
 ├── AGENTS.md
 ├── README.md
+├── design/
+│   ├── SKILL.md
+│   └── agents/
 ├── article-summary/
 │   ├── SKILL.md
 │   └── agents/
@@ -375,7 +388,7 @@ Markdown 报告应包含：
 
 ## Install Locally
 
-以下命令安装本仓库当前全部 6 个 skill。安装或更新后需要重启 Codex。
+以下命令安装本仓库的全部 skill。安装或更新后需要重启 Codex。
 
 macOS / Linux:
 
@@ -393,6 +406,7 @@ Copy-Item -Recurse -Force .\plan-project-docs "$env:USERPROFILE\.agents\skills\p
 Copy-Item -Recurse -Force .\subagent-orchestrator "$env:USERPROFILE\.agents\skills\subagent-orchestrator"
 Copy-Item -Recurse -Force .\product-demand-discovery "$env:USERPROFILE\.agents\skills\product-demand-discovery"
 Copy-Item -Recurse -Force .\travel-research-maps "$env:USERPROFILE\.agents\skills\travel-research-maps"
+Copy-Item -Recurse -Force .\design "$env:USERPROFILE\.agents\skills"
 ```
 
 这些命令会让目标目录与仓库版本一致，并删除目标目录里仓库不存在的旧文件。仓库 skill 发生更新时，维护规则要求在校验和交付前重新运行同步脚本。安装或更新后重启 Codex，让 skill 注册表重新加载。同步单个 skill 时使用同一模式：

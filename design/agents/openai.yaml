@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design"
+  short_description: "从真实内容和使用场景出发，设计或改进界面、海报与其他视觉作品"
+  default_prompt: "用 $design 根据这次的受众和素材完成设计，让人一眼看出重点。"
