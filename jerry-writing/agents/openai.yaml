@@ -1,0 +1,4 @@
+interface:
+  display_name: "Jerry writing"
+  short_description: "把开发中的真实问题、取舍和实测结果写成 Jerry 口吻的英文 X 草稿"
+  default_prompt: "用 $jerry-writing 把这段开发经历写成一条像我平时说话的英文推文，给我看草稿和事实出处。"
